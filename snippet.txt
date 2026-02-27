@@ -1,0 +1,26 @@
+<model-viewer src="DVE A2 animation.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" animation-name="Outer Shell" auto-rotate>
+    <button class="Hotspot" slot="hotspot-1" data-surface="2 0 841 842 888 0.259 0.198 0.543" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Outer Shell
+        </div>
+    </button><button class="Hotspot" slot="hotspot-2" data-surface="10 0 687 691 752 0.127 0.853 0.020" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Water Tank</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-surface="0 0 97 98 179 0.524 0.265 0.211" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Steamplate</div>
+    </button><button class="Hotspot" slot="hotspot-4" data-surface="1 0 361 362 507 0.375 0.228 0.397" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Soleplate</div>
+    </button><button class="Hotspot" slot="hotspot-5" data-surface="4 0 267 269 300 0.595 0.084 0.321" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Button
+        </div>
+    </button><button class="Hotspot" slot="hotspot-6" data-surface="8 0 541 542 722 0.243 0.643 0.113" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Handle</div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+    <button slot="ar-button" id="ar-button">
+        View in your space
+    </button>
+    <div id="ar-prompt">
+        <img src="https://modelviewer.dev/shared-assets/icons/hand.png">
+    </div>
+</model-viewer>

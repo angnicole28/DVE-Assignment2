@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <title>&lt;model-viewer&gt; template</title>
+  <meta charset="utf-8">
+  <meta name="description" content="&lt;model-viewer&gt; template">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link type="text/css" href="./styles.css" rel="stylesheet"/> 
+
+  <style>
+    .HotspotAnnotation {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .Hotspot:hover .HotspotAnnotation {
+      opacity: 1;
+    }
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+#app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+
+  height: 100vh;
+  box-sizing: border-box;
+}
+#viewerWrap {
+  position: relative;
+  flex: 0 0 60%;
+  min-width: 520px;
+  height: min(82vh, 720px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+model-viewer {
+  width: 70%;
+  height: 80%;
+  max-width: 600px;
+  max-height: 600px;
+}
+/* right side menu */
+#panel {
+  flex: 0 0 360px;
+  width: 360px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* bottom-left transport controls */
+#transport {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  z-index: 20;
+}
+
+button {
+  border-radius: 30px;
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#transport {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+#transport button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iconbtn {
+  border: none;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* layout fix */
+.btnRow{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* colour swatches */
+.swatches{
+  display:flex;
+  gap:10px;
+}
+
+.swatch{
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.25);
+  cursor:pointer;
+  background:#ccc;
+}
+
+/* colours */
+.swatch.silver{ background: linear-gradient(135deg,#f2f2f2,#bdbdbd,#f7f7f7); }
+.swatch.purple{
+  background: linear-gradient(145deg,#C77AE8,#6E4AB8);
+}
+.swatch.blue{
+  background: linear-gradient(145deg,#8FB2D8,#4F6C91);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.groupTitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.panelTitle {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.btnCol button {
+  width: 100%;
+}
+
+/* ===== Colour Buttons ===== */
+
+.colorBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.colorBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+#brandLogo {
+  position: absolute;
+  top: 5px;
+  left: 32px;
+  width: 240px;
+  z-index: 10;
+}
+
+
+#price {
+  font-size: 28px;
+  font-weight: 500;
+  color: #0072CE;   /* Philips blue */
+  margin-top: 4px;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
+
+  </style>
+
+</head>
+ <body>
+
+<div id="app">
+<img src="logo.png" id="brandLogo">
+
+  <!-- LEFT: model area -->
+  <div id="viewerWrap">
+  
+
+    <model-viewer
+      id="gear"
+      src="DVE A2 animation.glb"
+      ar
+      ar-modes="scene-viewer webxr quick-look"
+      camera-controls
+      tone-mapping="neutral"
+      poster="poster.png"
+      shadow-intensity="1"
+      animation-name="Outer Shell"
+      auto-rotate>
+
+      <!-- Hotspots (keep yours exactly) -->
+      <button class="Hotspot" slot="hotspot-1" data-surface="2 0 841 842 888 0.259 0.198 0.543" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Outer Shell</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot-2" data-surface="10 0 687 691 752 0.127 0.853 0.020" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Water Tank</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot-3" data-surface="0 0 97 98 179 0.524 0.265 0.211" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Steamplate</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot-4" data-surface="1 0 361 362 507 0.375 0.228 0.397" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Soleplate</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot-5" data-surface="4 0 267 269 300 0.595 0.084 0.321" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Button</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot-6" data-surface="8 0 541 542 722 0.243 0.643 0.113" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Handle</div>
+      </button>
+
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <button slot="ar-button" id="ar-button">View in your space</button>
+      <div id="ar-prompt"><img src="ar_hand_prompt.png"></div>
+    </model-viewer>
+
+    <!-- Bottom-left transport -->
+    <div id="transport">
+      <button class="iconbtn" onclick="playAll()" title="Play all">▶</button>
+      <button class="iconbtn" onclick="pauseAnim()" title="Pause">⏸</button>
+      <button class="iconbtn" onclick="resumeAnim()" title="Resume">⏵</button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: controls -->
+  <div id="panel">
+    <div class="panelTitle">Philips SteamEase</div>
+    <div id="price">$250</div>
+
+    <div class="group">
+      <div class="groupTitle">Select View</div>
+      <div class="btnCol">
+        <button class="btn" onclick="setView('front')">Front</button>
+        <button class="btn" onclick="setView('top')">Top</button>
+        <button class="btn" onclick="setView('side')">Side</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="groupTitle">Choose Colour</div>
+      <div class="swatches">
+        <button class="swatch silver" onclick="setVariant('z1', this)"></button>
+        <button class="swatch purple" onclick="setVariant('z2', this)"></button>
+        <button class="swatch blue" onclick="setVariant('z3', this)"></button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="groupTitle">Play Animation</div>
+      <div class="btnCol">
+        <button class="btn btnPrimary" onclick="playAnim('Water Tank')">Water Tank</button>
+        <button class="btn btnPrimary" onclick="playAnim('Handle')">Handle</button>
+        <button class="btn btnPrimary" onclick="playAnim('Outer Shell')">Outer Shell</button>
+        <button class="btn btnPrimary" onclick="playAnim('Steamplate')">Steam Plate</button>
+        <button class="btn btnPrimary" onclick="playAnim('Soleplate')">Sole Plate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+
+
+<script>
+let isPaused = false;
+let currentIndex = 0;
+let playTimer = null;
+
+function playAll(){
+  const model = document.getElementById('gear');
+
+  const animations = [
+    "Outer Shell",
+    "Water Tank",
+    "Steamplate",
+    "Soleplate",
+    "Handle"
+  ];
+
+  isPaused = false;
+  currentIndex = 0;
+
+  function nextAnim(){
+
+    if(isPaused) return;
+    if(currentIndex >= animations.length) return;
+
+    model.animationName = animations[currentIndex];
+    model.currentTime = 0;
+    model.play();
+
+    playTimer = setTimeout(() => {
+      currentIndex++;
+      nextAnim();
+    }, 2000);
+  }
+
+  nextAnim();
+}
+
+function pauseAnim(){
+  const model = document.getElementById('gear');
+  model.pause();
+  isPaused = true;
+  clearTimeout(playTimer);
+}
+
+function resumeAnim(){
+  isPaused = false;
+  playAll();
+}
+
+
+function playAnim(name){
+  const model = document.getElementById('gear');
+
+  model.pause();
+  model.animationName = name;
+  model.currentTime = 0;
+  model.play();
+}
+
+
+function setView(view){
+  const model = document.getElementById('gear');
+
+  if(view === 'front'){
+    model.cameraOrbit = "0deg 90deg 1.2m";
+  }
+
+  if(view === 'top'){
+    model.cameraOrbit = "0deg 0deg 1.2m";
+  }
+
+  if(view === 'side'){
+    model.cameraOrbit = "90deg 90deg 1.2m";
+  }
+}
+
+
+function VBtn01() {
+document.getElementById('gear').variantName = "z1";
+}
+
+function VBtn02() {
+document.getElementById('gear').variantName = "z2";
+}
+
+function VBtn03() {
+document.getElementById('gear').variantName = "z3";
+}
+
+
+function setVariant(variantName){
+  document.getElementById('gear').variantName = variantName;
+}
+
+</script>
+
+
+
+
+
+
+    <!-- Loads <model-viewer> for browsers: -->
+   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+  </body>
+
+
+
+
+
+</html>
